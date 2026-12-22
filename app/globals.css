@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #0a66ff;
+  --color-brand-navy: #04122e;
+  --color-brand-red: #e11d1d;
+  --color-brand-ice: #eaf1ff;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #0a66ff;
+  color: #04122e;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
