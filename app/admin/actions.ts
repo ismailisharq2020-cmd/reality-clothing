@@ -22,8 +22,8 @@ function parseSizes(input: string) {
       const [rawSize, rawStock] = part.split("=").map((x) => x.trim());
       const size =
         rawSize.toLowerCase() === "one size" ? "One Size" : rawSize.toUpperCase();
-      const stock = Math.max(0, parseInt(rawStock ?? "0", 10) || 0);
-      return { size, stock };
+            const stock = Math.min(100000, Math.max(0, parseInt(rawStock ?? "0", 10) || 0));
+      return { size: size.slice(0, 20), stock };
     })
     .filter((v) => v.size);
 }
@@ -76,11 +76,22 @@ export async function saveProduct(formData: FormData) {
   if (!name) return fail("Name is required.");
   if (!slug) return fail("Slug is required.");
   if (!Number.isFinite(price) || price < 0) return fail("Enter a valid price.");
+  if (name.length > 120) return fail("Name is too long (max 120 characters).");
+  if ((description?.length ?? 0) > 2000) return fail("Description is too long (max 2000 characters).");
+  if (price > 1000000) return fail("Price is too high.");
 
-  // Upload a new photo if one was chosen
+    // Upload a new photo if one was chosen
   const file = formData.get("image");
   if (file instanceof File && file.size > 0) {
-    const ext = (file.name.split(".").pop() || "png").toLowerCase();
+    const allowed: Record<string, string> = {
+      "image/png": "png",
+      "image/jpeg": "jpg",
+      "image/webp": "webp",
+    };
+    const ext = allowed[file.type];
+    if (!ext) return fail("Photos must be PNG, JPG or WebP.");
+    if (file.size > 5 * 1024 * 1024) return fail("Photo must be under 5 MB.");
+
     const path = `${slug}-${Date.now()}.${ext}`;
     const { error } = await supabase.storage
       .from("product-images")
