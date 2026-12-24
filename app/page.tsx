@@ -1,3 +1,4 @@
+import TryTheLook from "@/components/TryTheLook";
 import { createClient } from "@/lib/supabase/server";
 import CartLink from "@/components/CartLink";
 import AccountLink from "@/components/AccountLink";
@@ -53,6 +54,7 @@ export default async function Home() {
         </section>
 
         <section id="collection" className="pt-6">
+          <TryTheLook />
           <ProductRack products={products} />
         </section>
       </main>
