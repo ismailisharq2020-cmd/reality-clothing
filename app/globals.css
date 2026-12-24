@@ -16,3 +16,47 @@ body {
   color: #04122e;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+/* Clothing rail */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2.2deg); }
+  55% { transform: rotate(-1.6deg); }
+  80% { transform: rotate(0.6deg); }
+  100% { transform: rotate(0deg); }
+}
+.hang {
+  transform-origin: top center;
+}
+.hang:hover {
+  animation: sway 1.1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes liftIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fade-in {
+  animation: fadeIn 0.25s ease both;
+}
+.lift-in {
+  animation: liftIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hang:hover,
+  .fade-in,
+  .lift-in {
+    animation: none;
+  }
+}
